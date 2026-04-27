@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Emergent Cold LATAM — Retention Engineering | Howden Brasil</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,1,200">
+<style>
+:root {
+    --hw-moss:        #173F35;
+    --hw-moss-dark:   #0F2B23;
+    --hw-moss-deep:   #0A1F1A;
+    --hw-teal:        #7CE0D3;
+    --hw-teal-soft:   #4FB8AB;
+    --hw-pistachio:   #E0EC89;
+    --hw-cobalt:      #0857C3;
+    --hw-cobalt-text: #7FB8FF;
+    --hw-poppy:       #F9423A;
+    --hw-mustard:     #FFBF3F;
+    --hw-text-light:  #F5F5F5;
+    --hw-text-muted:  #C0C0C0;
+    --hw-text-dim:    #8A9A92;
+    --hw-border:      rgba(255, 255, 255, 0.10);
+    --hw-border-strong: rgba(255, 255, 255, 0.18);
+    --hw-card-bg:     rgba(255, 255, 255, 0.04);
+    --hw-card-bg-hi:  rgba(255, 255, 255, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+    height: 100vh;
+    overflow: hidden;
+    font-family: Arial, "Helvetica Neue", sans-serif;
+    color: var(--hw-text-light);
+    background: linear-gradient(135deg, var(--hw-moss) 0%, var(--hw-moss-dark) 100%);
+    -webkit-font-smoothing: antialiased;
+}
+
+body { display: flex; }
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: 280px;
+    flex: 0 0 280px;
+    background: rgba(15, 43, 35, 0.95);
+    border-right: 1px solid var(--hw-border);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.sidebar-header {
+    padding: 22px 20px 16px 20px;
+    border-bottom: 1px solid var(--hw-border);
+}
+
+.brand-mark {
+    font-size: 9pt;
+    letter-spacing: 0.32em;
+    font-weight: 800;
+    color: var(--hw-text-light);
+    margin-bottom: 6px;
+}
+
+.brand-mark .accent { color: var(--hw-teal); }
+
+.brand-line {
+    font-size: 7.5pt;
+    letter-spacing: 0.20em;
+    color: var(--hw-text-dim);
+    text-transform: uppercase;
+}
+
+.sidebar-badge {
+    margin-top: 14px;
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(124, 224, 211, 0.12);
+    border: 1px solid rgba(124, 224, 211, 0.35);
+    color: var(--hw-teal);
+    font-size: 7.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 3px;
+}
+
+.sidebar-client {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--hw-border);
+}
+
+.sidebar-client .cl-name {
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--hw-text-light);
+    line-height: 1.15;
+}
+
+.sidebar-client .cl-sub {
+    font-size: 8.5pt;
+    color: var(--hw-text-dim);
+    margin-top: 4px;
+    line-height: 1.4;
+}
+
+.sidebar-client .cl-meta {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 10px;
+    font-size: 7.5pt;
+    color: var(--hw-text-muted);
+    letter-spacing: 0.05em;
+}
+
+.sidebar-client .cl-meta .lbl { color: var(--hw-text-dim); text-transform: uppercase; letter-spacing: 0.10em; }
+
+.sidebar-nav {
+    padding: 12px 0;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background .18s ease, border-color .18s ease;
+    color: var(--hw-text-muted);
+    font-size: 9.5pt;
+    user-select: none;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.03); color: var(--hw-text-light); }
+
+.nav-item.active {
+    background: rgba(124, 224, 211, 0.07);
+    border-left-color: var(--hw-teal);
+    color: var(--hw-text-light);
+}
+
+.nav-icon {
+    font-family: 'Material Symbols Outlined';
+    font-size: 18px;
+    color: var(--hw-teal-soft);
+    width: 18px;
+    text-align: center;
+}
+
+.nav-item.active .nav-icon { color: var(--hw-teal); }
+
+.nav-num {
+    font-size: 7pt;
+    color: var(--hw-text-dim);
+    margin-left: auto;
+    letter-spacing: 0.10em;
+}
+
+.sidebar-footer {
+    padding: 16px 20px;
+    border-top: 1px solid var(--hw-border);
+    font-size: 7pt;
+    color: var(--hw-text-dim);
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+}
+
+/* ===== Main ===== */
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    position: relative;
+    flex: 0 0 3px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--hw-teal), var(--hw-pistachio));
+    transition: width .3s ease;
+}
+
+.slide-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 32px 44px 40px 44px;
+}
+
+.slide { display: none; animation: fadein .4s ease; }
+.slide.active { display: block; }
+
+@keyframes fadein {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Slide chrome ===== */
+.slide-eyebrow {
+    font-size: 8pt;
+    letter-spacing: 0.30em;
+    color: var(--hw-teal);
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.slide-title {
+    font-size: 26pt;
+    font-weight: 700;
+    color: var(--hw-text-light);
+    line-height: 1.10;
+    margin-top: 6px;
+    letter-spacing: -0.01em;
+}
+
+.slide-sub {
+    font-size: 11pt;
+    color: var(--hw-text-muted);
+    margin-top: 10px;
+    max-width: 60em;
+    line-height: 1.5;
+}
+
+.slide-divider {
+    margin: 22px 0 24px 0;
+    height: 1px;
+    background: var(--hw-border);
+}
+
+/* ===== Cards ===== */
+.card {
+    background: var(--hw-card-bg);
+    border: 1px solid var(--hw-border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    position: relative;
+}
+
+.card.hi { background: var(--hw-card-bg-hi); }
+
+.card-accent-teal     { border-top: 3px solid var(--hw-teal); }
+.card-accent-poppy    { border-top: 3px solid var(--hw-poppy); }
+.card-accent-cobalt   { border-top: 3px solid var(--hw-cobalt-text); }
+.card-accent-pistachio{ border-top: 3px solid var(--hw-pistachio); }
+.card-accent-mustard  { border-top: 3px solid var(--hw-mustard); }
+
+.card-label {
+    font-size: 7.5pt;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--hw-teal);
+    font-weight: 700;
+}
+
+.card-title {
+    font-size: 12.5pt;
+    font-weight: 700;
+    color: var(--hw-text-light);
+    margin-top: 6px;
+    line-height: 1.25;
+}
+
+.card-body {
+    font-size: 9.5pt;
+    color: var(--hw-text-muted);
+    line-height: 1.55;
+    margin-top: 10px;
+}
+
+.card-body strong { color: var(--hw-text-light); }
+
+.card-body ul { list-style: none; margin-top: 8px; }
+.card-body li { position: relative; padding: 3px 0 3px 14px; }
+.card-body li::before {
+    content: "·";
+    color: var(--hw-teal);
+    position: absolute; left: 2px; top: -1px;
+    font-size: 14pt; line-height: 1;
+}
+
+.kpi-num {
+    font-size: 22pt;
+    font-weight: 800;
+    color: var(--hw-text-light);
+    letter-spacing: -0.02em;
+    margin-top: 8px;
+    line-height: 1;
+}
+.kpi-num .unit {
+    font-size: 11pt;
+    font-weight: 600;
+    color: var(--hw-teal);
+    margin-left: 6px;
+    letter-spacing: 0;
+}
+
+.kpi-foot {
+    font-size: 8pt;
+    color: var(--hw-text-dim);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+}
+
+/* ===== Grids ===== */
+.g2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.g5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+
+.g-2-1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.g-1-2 { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+
+/* ===== Tables ===== */
+table.tb {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.5pt;
+    margin-top: 12px;
+}
+table.tb th {
+    background: rgba(255,255,255,0.04);
+    color: var(--hw-teal);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    border-bottom: 2px solid var(--hw-border-strong);
+}
+table.tb td {
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--hw-border);
+    color: var(--hw-text-muted);
+}
+table.tb td.num { text-align: right; color: var(--hw-text-light); font-variant-numeric: tabular-nums; font-weight: 600; }
+table.tb td.bold { color: var(--hw-text-light); font-weight: 700; }
+table.tb tr.total td { border-top: 2px solid var(--hw-border-strong); border-bottom: none; background: rgba(124,224,211,0.05); color: var(--hw-text-light); font-weight: 700; }
+table.tb tr.subhead td { background: rgba(255,255,255,0.025); color: var(--hw-pistachio); font-size: 8pt; letter-spacing: 0.14em; text-transform: uppercase; padding: 6px 12px; }
+
+/* ===== Badges (epistemic) ===== */
+.b {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 7pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 700;
+    line-height: 1.4;
+}
+.b-fact   { background: rgba(124,224,211,0.15); color: var(--hw-teal); border: 1px solid rgba(124,224,211,0.4); }
+.b-calc   { background: rgba(127,184,255,0.15); color: var(--hw-cobalt-text); border: 1px solid rgba(127,184,255,0.4); }
+.b-inf    { background: rgba(255,191,63,0.13); color: var(--hw-mustard); border: 1px solid rgba(255,191,63,0.35); }
+.b-hyp    { background: rgba(192,192,192,0.10); color: var(--hw-text-muted); border: 1px solid rgba(192,192,192,0.25); }
+.b-rec    { background: rgba(249,66,58,0.13); color: var(--hw-poppy); border: 1px solid rgba(249,66,58,0.35); }
+
+/* ===== Pull quote ===== */
+.pull {
+    padding: 18px 22px;
+    margin: 18px 0;
+    border-left: 3px solid var(--hw-teal);
+    background: rgba(124,224,211,0.05);
+    font-size: 11pt;
+    color: var(--hw-text-light);
+    line-height: 1.55;
+    border-radius: 0 6px 6px 0;
+}
+.pull strong { color: var(--hw-teal); }
+
+.callout {
+    padding: 16px 18px;
+    margin: 14px 0;
+    border-radius: 6px;
+    background: rgba(249,66,58,0.06);
+    border: 1px solid rgba(249,66,58,0.25);
+    font-size: 9.5pt;
+    color: var(--hw-text-muted);
+    line-height: 1.5;
+}
+.callout.warn { background: rgba(255,191,63,0.05); border-color: rgba(255,191,63,0.25); }
+.callout strong { color: var(--hw-text-light); }
+
+/* ===== Triangle ===== */
+.triangle-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+}
+
+.tri-pillar {
+    background: var(--hw-card-bg);
+    border: 1px solid var(--hw-border);
+    border-radius: 10px;
+    padding: 18px 18px 16px;
+    text-align: center;
+    position: relative;
+}
+.tri-pillar .icon {
+    font-family: 'Material Symbols Outlined';
+    font-size: 32px;
+    color: var(--hw-teal);
+}
+.tri-pillar .tit {
+    font-size: 12pt;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--hw-text-light);
+    margin-top: 6px;
+}
+.tri-pillar .desc {
+    font-size: 8.5pt;
+    color: var(--hw-text-muted);
+    margin-top: 6px;
+    line-height: 1.5;
+}
+
+.tri-center {
+    margin-top: 6px;
+    text-align: center;
+    padding: 16px;
+    border: 1px dashed var(--hw-teal);
+    border-radius: 8px;
+    background: rgba(124,224,211,0.05);
+}
+.tri-center .lbl { font-size: 8pt; letter-spacing: 0.30em; color: var(--hw-teal); font-weight: 700; }
+.tri-center .ere { font-size: 22pt; font-weight: 800; color: var(--hw-text-light); margin-top: 4px; letter-spacing: 0.04em; }
+.tri-center .formula {
+    font-size: 10pt;
+    color: var(--hw-text-muted);
+    margin-top: 8px;
+    letter-spacing: 0.04em;
+}
+.tri-center .formula em { color: var(--hw-pistachio); font-style: normal; font-weight: 700; }
+
+/* ===== RER thermometer ===== */
+.rer-bar {
+    margin-top: 10px;
+    height: 14px;
+    border-radius: 8px;
+    background: linear-gradient(90deg,
+        #2DBA8A 0%,    /* Compatible 0-2× */
+        #2DBA8A 33%,
+        #FFBF3F 33%,   /* Severe 2-10× */
+        #FFBF3F 66%,
+        #F9423A 66%,   /* Critical >10× */
+        #F9423A 100%);
+    position: relative;
+    border: 1px solid var(--hw-border);
+}
+.rer-marker {
+    position: absolute;
+    top: -6px; bottom: -6px;
+    width: 3px;
+    background: var(--hw-text-light);
+    box-shadow: 0 0 6px rgba(255,255,255,.7);
+}
+.rer-marker .lbl {
+    position: absolute;
+    top: -22px;
+    left: 50%; transform: translateX(-50%);
+    background: var(--hw-text-light);
+    color: var(--hw-moss);
+    font-size: 7.5pt;
+    padding: 2px 6px;
+    font-weight: 800;
+    border-radius: 3px;
+    white-space: nowrap;
+}
+.rer-scale {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 7pt;
+    color: var(--hw-text-dim);
+    letter-spacing: 0.10em;
+}
+
+.zone-pills {
+    display: flex; gap: 6px;
+    margin-top: 8px;
+    font-size: 7.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.zp { padding: 3px 10px; border-radius: 3px; font-weight: 700; }
+.zp.ok   { background: rgba(45,186,138,.18); color: #5CD3A8; border: 1px solid rgba(45,186,138,.4); }
+.zp.warn { background: rgba(255,191,63,.13); color: var(--hw-mustard); border: 1px solid rgba(255,191,63,.4); }
+.zp.bad  { background: rgba(249,66,58,.13); color: var(--hw-poppy); border: 1px solid rgba(249,66,58,.4); }
+
+/* ===== Step list ===== */
+.steps { display: grid; gap: 10px; margin-top: 14px; }
+.step {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 14px;
+    padding: 10px 14px;
+    background: var(--hw-card-bg);
+    border-left: 3px solid var(--hw-teal);
+    border-radius: 0 6px 6px 0;
+    align-items: start;
+}
+.step .num {
+    font-size: 14pt; font-weight: 800; color: var(--hw-teal);
+    line-height: 1.2;
+}
+.step .txt { font-size: 9.5pt; color: var(--hw-text-muted); line-height: 1.5; }
+.step .txt b { color: var(--hw-text-light); }
+
+/* ===== Source line ===== */
+.source {
+    font-size: 7.5pt;
+    color: var(--hw-text-dim);
+    margin-top: 14px;
+    font-style: italic;
+    letter-spacing: 0.04em;
+}
+
+.section-head {
+    font-size: 10pt;
+    color: var(--hw-pistachio);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin: 22px 0 10px 0;
+}
+
+/* Cover slide special */
+.cover-wrap {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100vh - 130px);
+    max-width: 60em;
+}
+.cover-mark {
+    font-size: 9pt;
+    letter-spacing: 0.40em;
+    color: var(--hw-teal);
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.cover-h {
+    font-size: 44pt;
+    line-height: 1.0;
+    font-weight: 700;
+    color: var(--hw-text-light);
+    margin-top: 14px;
+    letter-spacing: -0.02em;
+}
+.cover-sub {
+    font-size: 18pt;
+    color: var(--hw-pistachio);
+    margin-top: 12px;
+    font-weight: 400;
+    line-height: 1.25;
+}
+.cover-lead {
+    font-size: 12.5pt;
+    color: var(--hw-text-muted);
+    margin-top: 24px;
+    line-height: 1.5;
+    max-width: 50em;
+}
+.cover-lead strong { color: var(--hw-text-light); }
+.cover-meta {
+    margin-top: 30px;
+    display: grid;
+    grid-template-columns: repeat(4, max-content);
+    gap: 28px;
+    border-top: 1px solid var(--hw-border);
+    padding-top: 18px;
+    font-size: 8pt;
+    letter-spacing: 0.14em;
+    color: var(--hw-text-dim);
+    text-transform: uppercase;
+}
+.cover-meta .v { color: var(--hw-text-light); font-size: 11pt; margin-top: 4px; letter-spacing: 0.04em; text-transform: none; font-weight: 700; }
+
+/* Mini KPI strip */
+.kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin: 8px 0 14px 0;
+}
+.kpi-strip .card { padding: 14px 16px; }
+
+.lozenge {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-left: 8px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.05);
+    font-size: 7.5pt;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--hw-text-muted);
+    vertical-align: middle;
+}
+
+/* Two-column markdown-like */
+.split2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+@media (max-width: 1100px) {
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    .g5 { grid-template-columns: repeat(2, 1fr); }
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============== SIDEBAR ============== -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <img src="data:image/png;base64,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" alt="Howden Brasil" style="max-width:220px; width:100%; opacity:0.95; display:block; margin-bottom:14px;">
+        <div class="brand-line">Retention Engineering</div>
+        <div class="sidebar-badge">Initial Reading · v2 · Internal</div>
+    </div>
+
+    <div class="sidebar-client">
+        <div class="cl-name">Emergent Cold LATAM</div>
+        <div class="cl-sub">One of the largest temperature-controlled food-logistics platforms in Latin America · 11 countries</div>
+        <div class="cl-meta">
+            <span class="lbl">Sponsor</span><span>Platinum Equity</span>
+            <span class="lbl">Sites</span><span>~99 sites / 112 warehouses</span>
+            <span class="lbl">Base date</span><span>Dec 2024 (audited)</span>
+            <span class="lbl">Programme</span><span>Property + BI · LATAM</span>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <div class="nav-item active" data-slide="1"><span class="nav-icon">flag</span>Cover<span class="nav-num">01</span></div>
+        <div class="nav-item" data-slide="2"><span class="nav-icon">dashboard</span>Executive Snapshot<span class="nav-num">02</span></div>
+        <div class="nav-item" data-slide="3"><span class="nav-icon">change_history</span>The Method<span class="nav-num">03</span></div>
+        <div class="nav-item" data-slide="4"><span class="nav-icon">monitoring</span>Group at a Glance<span class="nav-num">04</span></div>
+        <div class="nav-item" data-slide="5"><span class="nav-icon">map</span>Portfolio Screen<span class="nav-num">05</span></div>
+        <div class="nav-item" data-slide="6"><span class="nav-icon">location_on</span>Brazil Deep Dive<span class="nav-num">06</span></div>
+        <div class="nav-item" data-slide="7"><span class="nav-icon">analytics</span>The Five Numbers<span class="nav-num">07</span></div>
+        <div class="nav-item" data-slide="8"><span class="nav-icon">schedule</span>Temporal Thesis<span class="nav-num">08</span></div>
+        <div class="nav-item" data-slide="9"><span class="nav-icon">checklist</span>What we have · what's next<span class="nav-num">09</span></div>
+    </nav>
+
+    <div class="sidebar-footer">
+        <img src="data:image/png;base64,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" alt="Resilience Guardians" style="height:38px; opacity:0.78; display:block; margin-bottom:10px;">
+        Retention Engineering · Resilience Guardians + Howden Brasil<br>
+        Classification: Fact · Calc · Inference · Hypothesis · Recommendation<br>
+        <span style="color:var(--hw-text-muted);">Internal — discussion draft, not for client circulation.</span>
+    </div>
+</aside>
+
+<!-- ============== MAIN ============== -->
+<main class="main">
+
+    <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:11%"></div></div>
+
+    <div class="slide-area" id="slideArea">
+
+    <!-- ============== SLIDE 1 — COVER ============== -->
+    <section class="slide active" data-slide="1">
+        <div class="cover-wrap">
+            <div class="cover-mark">Howden Brasil · Retention Engineering · Initial Reading</div>
+            <div class="cover-h">Emergent Cold LATAM</div>
+            <div class="cover-sub">A regional cold-chain platform read through the retained-exposure lens.</div>
+            <div class="cover-lead">
+                This is an internal first read of the Retention Engineering view of the Emergent Cold LATAM
+                programme, built on the audited 2024 financial statements and the RFP data already received.
+                It exists to align the team on <strong>what the data already tells us</strong> and
+                <strong>what the central question is</strong> before fee, scope and the formal Retention
+                Engineering annex are committed in front of London.
+            </div>
+            <div class="cover-meta">
+                <div>Base date<div class="v">Dec 2024</div></div>
+                <div>Document<div class="v">v2 · 26 Apr 2026</div></div>
+                <div>Audience<div class="v">João Loures · Alvaro Eyler · Waldemir</div></div>
+                <div>Status<div class="v">Discussion draft</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 2 — EXECUTIVE SNAPSHOT ============== -->
+    <section class="slide" data-slide="2">
+        <div class="slide-eyebrow">Executive snapshot</div>
+        <h1 class="slide-title">The Five Numbers, at a glance</h1>
+        <p class="slide-sub">
+            Retention Engineering reduces every account to five numbers: how big a single loss can be (PML),
+            how much loss the company already absorbs each year (AEL), what stays with the company after the
+            programme responds (ERE), how much the balance sheet can carry (RBC), and the ratio between
+            them (RER). For Emergent Cold these numbers fit at first glance — and stop fitting under a
+            temporal stress.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="kpi-strip">
+            <div class="card card-accent-teal">
+                <div class="card-label">PML</div>
+                <div class="kpi-num">50–150<span class="unit">USD M</span></div>
+                <div class="kpi-foot">Single-site fire / seismic · top-10</div>
+            </div>
+            <div class="card card-accent-mustard">
+                <div class="card-label">AEL</div>
+                <div class="kpi-num">2–10<span class="unit">USD M / yr</span></div>
+                <div class="kpi-foot">Historic ~1.46 + modelled tail</div>
+            </div>
+            <div class="card card-accent-pistachio">
+                <div class="card-label">ERE</div>
+                <div class="kpi-num">30–100<span class="unit">USD M</span></div>
+                <div class="kpi-foot">Single-site · 80–200 if cluster</div>
+            </div>
+            <div class="card card-accent-cobalt">
+                <div class="card-label">RBC</div>
+                <div class="kpi-num">100–500<span class="unit">USD M</span></div>
+                <div class="kpi-foot">Hard floor / soft (covenant)</div>
+            </div>
+            <div class="card card-accent-poppy">
+                <div class="card-label">RER</div>
+                <div class="kpi-num">0.1×–1.25<span class="unit">stressed</span></div>
+                <div class="kpi-foot">Compatible static · binding stressed</div>
+            </div>
+        </div>
+
+        <div class="g2" style="margin-top:14px;">
+            <div class="card">
+                <div class="card-label">RER on the thermometer</div>
+                <div class="card-title" style="font-size:10.5pt; margin-top:4px; color:var(--hw-text-muted);">Three readings — paper, covenant-binding, stressed.</div>
+                <div style="margin-top:18px;">
+                    <div class="rer-bar">
+                        <div class="rer-marker" style="left:5%"><span class="lbl">Paper 0.1×</span></div>
+                        <div class="rer-marker" style="left:13%"><span class="lbl">Covenant 0.4×</span></div>
+                        <div class="rer-marker" style="left:42%"><span class="lbl">Stressed 1.25×</span></div>
+                    </div>
+                    <div class="rer-scale">
+                        <span>0×</span><span>1×</span><span>2× │ Compatible</span><span>5×</span><span>10× │ Severe</span><span>15× │ Critical</span>
+                    </div>
+                    <div class="zone-pills">
+                        <span class="zp ok">≤ 2× Compatible</span>
+                        <span class="zp warn">2–10× Severe</span>
+                        <span class="zp bad">&gt; 10× Critical</span>
+                    </div>
+                    <div style="margin-top:10px; font-size:7.5pt; color:var(--hw-text-dim); letter-spacing:0.05em; font-style:italic;">Working thresholds for internal discussion only — not a Howden-validated actuarial classification.</div>
+                </div>
+            </div>
+
+            <div class="card hi card-accent-poppy">
+                <div class="card-label">The temporal thesis</div>
+                <div class="card-title">No retention problem on paper. A timing problem under stress.</div>
+                <div class="card-body">
+                    The group <strong>absorbs two consecutive years of net loss</strong> (USD&nbsp;-44.7&nbsp;M in 2024,
+                    USD&nbsp;-50.7&nbsp;M in 2023) and runs on tight covenant headroom. A material loss in one of the
+                    top-10 sites — at the moment EBITDA is already pressured — shrinks the stressed RBC at the
+                    same speed the ERE materialises. The Retention Engineering value here is less about
+                    <em style="color:var(--hw-pistachio); font-style:normal;">"how much limit to buy"</em>
+                    and more about <strong>timing the programme</strong>: aligning indemnity periods,
+                    sub-limits and gross-up to the worst quarter, not the average balance sheet.
+                </div>
+            </div>
+        </div>
+
+        <div class="pull">
+            <strong>The headline.</strong> Static screen says the programme fits. Stressed screen — the only one that matters when EBITDA has been negative two years running — says the margin of safety is one top-10 site away from being consumed. That is a programme-design conversation, not a limit-shopping conversation.
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 3 — THE METHOD ============== -->
+    <section class="slide" data-slide="3">
+        <div class="slide-eyebrow">The method</div>
+        <h1 class="slide-title">Retention Engineering</h1>
+        <p class="slide-sub">
+            Every insurance programme leaves part of the risk with the company. Retention Engineering
+            identifies that retained portion, tests whether it fits the company's financial capacity, and
+            designs the balance between retain, transfer and mitigate. It is the analytical backbone we
+            propose to apply to the Emergent Cold programme.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="triangle-wrap">
+            <div class="tri-pillar card-accent-teal">
+                <div class="icon">engineering</div>
+                <div class="tit">Engineering</div>
+                <div class="desc">PML · AEL · BI recovery · loss scenarios · protections · lead times</div>
+            </div>
+            <div class="tri-pillar card-accent-cobalt">
+                <div class="icon">compare_arrows</div>
+                <div class="tit">Transfer</div>
+                <div class="desc">Limits · wordings · deductibles · sub-limits · gross-up · reinsurance</div>
+            </div>
+            <div class="tri-pillar card-accent-pistachio">
+                <div class="icon">account_balance</div>
+                <div class="tit">Finance</div>
+                <div class="desc">RBC · liquidity · covenants · cash flow · debt service · headroom</div>
+            </div>
+        </div>
+
+        <div class="tri-center">
+            <div class="lbl">Effective Retained Exposure</div>
+            <div class="ere">ERE</div>
+            <div class="formula">total economic loss = <em>mitigated</em> + <em>transferred</em> + <em>retained</em></div>
+        </div>
+
+        <div class="g2" style="margin-top:18px;">
+            <div class="card">
+                <div class="card-label">What ERE is not</div>
+                <div class="card-title">Not the declared deductible.</div>
+                <div class="card-body">
+                    ERE is the part of economic loss that <strong>actually stays</strong> with the company
+                    after mitigation works, the policy pays and recoveries land. It includes the real
+                    deductible, all sub-limit shortfalls, the BI tail beyond indemnity period, the tax
+                    gross-up gap, the contractual fines to clients and the time-to-recovery cost. The
+                    declared deductible on the slip is a small, visible portion of the real ERE.
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">What Retention Engineering does to a programme</div>
+                <div class="card-title">It does not replace the placement. It gives it capital discipline.</div>
+                <div class="card-body">
+                    The five numbers (PML, AEL, ERE, RBC, RER) become the <strong>same vocabulary</strong>
+                    the broking team, the engineering team, the placement team and the client's CFO use.
+                    Limits and wordings are no longer chosen against last year's renewal — they are chosen
+                    against a measurable, governed retained exposure that the balance sheet can actually
+                    absorb in the worst quarter.
+                </div>
+            </div>
+        </div>
+
+        <div class="pull">
+            <strong>For Emergent Cold specifically.</strong> A multi-country cold-chain platform of this scale needs <em>one</em> retention logic, not country-by-country placement. The discipline is what turns the master policy + fronting + facultative panel architecture from an <span style="color:var(--hw-pistachio);">administrative diagram</span> into a <span style="color:var(--hw-teal);">governed layer of the consolidated balance sheet</span>.
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 4 — GROUP AT A GLANCE ============== -->
+    <section class="slide" data-slide="4">
+        <div class="slide-eyebrow">Group at a glance</div>
+        <h1 class="slide-title">A growing platform absorbing two years of losses.</h1>
+        <p class="slide-sub">
+            Audited consolidated 2024 (Dec). Revenue is growing, gross margin is recovering, EBITDA turned
+            positive for the first time. But finance expense still consumes the operating result, and the
+            net line is negative for the second consecutive year. The Platinum Equity capital injection in
+            2024 (~USD&nbsp;252&nbsp;M of share capital) is what holds the equity line up.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="g4">
+            <div class="card card-accent-teal">
+                <div class="card-label">Net sales · 2024</div>
+                <div class="kpi-num">271.5<span class="unit">USD M</span></div>
+                <div class="kpi-foot">+18.2% vs. 229.8 in 2023 <span class="b b-fact" style="margin-left:6px;">FACT</span></div>
+            </div>
+            <div class="card card-accent-pistachio">
+                <div class="card-label">Gross profit · margin</div>
+                <div class="kpi-num">85.3<span class="unit">/ 31.4%</span></div>
+                <div class="kpi-foot">vs. 70.7 / 30.8% (2023)</div>
+            </div>
+            <div class="card card-accent-mustard">
+                <div class="card-label">EBITDA · est.</div>
+                <div class="kpi-num">40–50<span class="unit">USD M</span></div>
+                <div class="kpi-foot">EBIT 5.2 + D&amp;A est. ~37 <span class="b b-inf" style="margin-left:6px;">INF</span></div>
+            </div>
+            <div class="card card-accent-poppy">
+                <div class="card-label">Net loss · 2024</div>
+                <div class="kpi-num">-44.7<span class="unit">USD M</span></div>
+                <div class="kpi-foot">2nd year running · -50.7 in 2023 <span class="b b-fact" style="margin-left:6px;">FACT</span></div>
+            </div>
+        </div>
+
+        <div class="section-head">Consolidated balance sheet · USD</div>
+        <div class="g-2-1">
+            <table class="tb">
+                <thead><tr><th>Line</th><th style="text-align:right;">2024</th><th style="text-align:right;">2023</th><th style="text-align:right;">Δ</th></tr></thead>
+                <tbody>
+                    <tr><td>Cash &amp; equivalents</td><td class="num">76.8 M</td><td class="num">40.2 M</td><td class="num" style="color:var(--hw-teal);">+91%</td></tr>
+                    <tr><td>Current assets</td><td class="num">184.1 M</td><td class="num">150.0 M</td><td class="num">+22.7%</td></tr>
+                    <tr><td>Non-current assets</td><td class="num">1,076.4 M</td><td class="num">1,007.1 M</td><td class="num">+6.9%</td></tr>
+                    <tr class="total"><td class="bold">Total assets</td><td class="num">1,260.5 M</td><td class="num">1,157.2 M</td><td class="num">+8.9%</td></tr>
+                    <tr><td>Loans &amp; financing (ST+LT)</td><td class="num">270.9 M</td><td class="num">283.2 M</td><td class="num">-4.3%</td></tr>
+                    <tr><td>Total liabilities</td><td class="num">432.6 M</td><td class="num">448.9 M</td><td class="num">-3.6%</td></tr>
+                    <tr class="total"><td class="bold">Shareholders' equity</td><td class="num">827.9 M</td><td class="num">708.1 M</td><td class="num" style="color:var(--hw-teal);">+16.9%</td></tr>
+                    <tr class="subhead"><td colspan="4">Composition of equity</td></tr>
+                    <tr><td>Share capital (incl. ~252 M Platinum injection)</td><td class="num">1,017.7 M</td><td class="num">765.5 M</td><td class="num" style="color:var(--hw-teal);">+33.0%</td></tr>
+                    <tr><td>Retained earnings (current year)</td><td class="num">-44.5 M</td><td class="num">-37.7 M</td><td class="num" style="color:var(--hw-poppy);">+18%</td></tr>
+                    <tr><td>Retained earnings (prior, accumulated)</td><td class="num">-84.2 M</td><td class="num">-20.1 M</td><td class="num" style="color:var(--hw-poppy);">+318%</td></tr>
+                </tbody>
+            </table>
+
+            <div>
+                <div class="card hi card-accent-poppy">
+                    <div class="card-label">What this means for retention</div>
+                    <div class="card-title" style="font-size:11pt;">The equity line is real, but the operating engine is not feeding it.</div>
+                    <div class="card-body">
+                        Equity rose USD&nbsp;120&nbsp;M but only because the sponsor injected USD&nbsp;252&nbsp;M of
+                        new share capital. The two-year accumulated loss of <strong>USD&nbsp;-129&nbsp;M</strong>
+                        is the gap retention discipline must respect. Liquidity (cash USD&nbsp;77&nbsp;M)
+                        roughly doubled, but it remains <strong>thin against a top-10 PML</strong>.
+                    </div>
+                </div>
+                <div class="card" style="margin-top:14px;">
+                    <div class="card-label">Finance pressure</div>
+                    <div class="card-body">
+                        Finance expenses, net <strong style="color:var(--hw-poppy);">USD&nbsp;-46.7&nbsp;M</strong> (2024) vs.
+                        EBITDA estimated USD&nbsp;~45&nbsp;M.<br>
+                        Finance expense cover <strong>~1.0×</strong> — exactly at the typical fixed-charge
+                        covenant floor (1.10–1.25×). One material loss event compresses this to sub-1×.
+                        <span class="b b-inf" style="margin-left:4px;">INF</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout warn" style="margin-top:18px;">
+            <strong>Channel note.</strong> Indentures, RCF covenants and unused facility lines should already
+            sit with the Howden Surety desk (they reviewed the file for the bond placement). Routing the
+            data request through Surety — rather than back through ECLA — closes the covenant question in
+            days rather than weeks.
+        </div>
+
+        <div class="source">Source: ECLA FS 12-2024 Consolidado · ECLA 2024 audited PDF · ECLA_first_read_RE_numbers.md.</div>
+    </section>
+
+    <!-- ============== SLIDE 5 — PORTFOLIO SCREEN ============== -->
+    <section class="slide" data-slide="5">
+        <div class="slide-eyebrow">Portfolio screen</div>
+        <h1 class="slide-title">USD 2.07 bn at risk · 49.6% covered.</h1>
+        <p class="slide-sub">
+            Reading the RFP data alone is enough to frame where Retention Engineering should test first.
+            The portfolio shows just over USD&nbsp;2&nbsp;bn of declared PD plus BI across the region, with
+            material concentration in a handful of countries and a handful of sites.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="g4">
+            <div class="card card-accent-teal">
+                <div class="card-label">Value at risk</div>
+                <div class="kpi-num">2.07<span class="unit">USD bn</span></div>
+                <div class="kpi-foot">PD 1.88 bn + BI 197 M · 19 PD/BI policies <span class="b b-fact" style="margin-left:4px;">FACT</span></div>
+            </div>
+            <div class="card card-accent-cobalt">
+                <div class="card-label">Aggregate policy limits</div>
+                <div class="kpi-num">1.06<span class="unit">USD bn</span></div>
+                <div class="kpi-foot">Sum across local LMIs</div>
+            </div>
+            <div class="card card-accent-pistachio">
+                <div class="card-label">Limit / VAR</div>
+                <div class="kpi-num">49.6<span class="unit">%</span></div>
+                <div class="kpi-foot">Arithmetic ratio · pre-wording <span class="b b-calc" style="margin-left:4px;">CALC</span></div>
+            </div>
+            <div class="card card-accent-mustard">
+                <div class="card-label">Total property premium</div>
+                <div class="kpi-num">7.43<span class="unit">USD M</span></div>
+                <div class="kpi-foot">RFP v6 declares 6.6 — reconcile</div>
+            </div>
+        </div>
+
+        <div class="section-head">Country-level arithmetic gaps</div>
+        <table class="tb">
+            <thead><tr>
+                <th>Country / operation</th>
+                <th style="text-align:right;">VAR (USD M)</th>
+                <th style="text-align:right;">Local limit (USD M)</th>
+                <th style="text-align:right;">Arithmetic gap</th>
+                <th style="text-align:right;">Coverage</th>
+            </tr></thead>
+            <tbody>
+                <tr><td class="bold">Brazil — consolidated</td><td class="num">562</td><td class="num">65.5</td><td class="num" style="color:var(--hw-poppy);">496.6</td><td class="num">12%</td></tr>
+                <tr><td class="bold">Mexico — Bajo Cero + Qualianz</td><td class="num">370</td><td class="num">58.4</td><td class="num" style="color:var(--hw-poppy);">311.7</td><td class="num">16%</td></tr>
+                <tr><td class="bold">Peru</td><td class="num">173</td><td class="num">60.0</td><td class="num" style="color:var(--hw-mustard);">113.1</td><td class="num">35%</td></tr>
+                <tr><td class="bold">Chile — Frigorífico Pacífico</td><td class="num">166</td><td class="num">70.0</td><td class="num" style="color:var(--hw-mustard);">96.4</td><td class="num">42%</td></tr>
+                <tr><td class="bold">Chile — Multifrigo / El Olivo</td><td class="num">144</td><td class="num">64.0</td><td class="num" style="color:var(--hw-mustard);">80.2</td><td class="num">44%</td></tr>
+            </tbody>
+        </table>
+        <div class="source">Gaps above are arithmetic (VAR minus local limit). Wordings, sub-limits, deductibles and aggregates can narrow or widen each figure; they rank where the technical tests should focus first.</div>
+
+        <div class="section-head">Top-10 sites by PD + BI Peak (USD M)</div>
+        <table class="tb">
+            <thead><tr>
+                <th>#</th><th>Country</th><th>Site</th>
+                <th style="text-align:right;">PD + BI</th>
+                <th style="text-align:right;">PD Peak</th>
+                <th style="text-align:right;">BI</th>
+                <th>Note</th>
+            </tr></thead>
+            <tbody>
+                <tr><td>1</td><td>Chile</td><td class="bold">El Olivo</td><td class="num">144.2</td><td class="num">139.7</td><td class="num">4.5</td><td>Largest single site in portfolio</td></tr>
+                <tr><td>2</td><td>Uruguay</td><td class="bold">Polo Oeste</td><td class="num">103.6</td><td class="num">92.6</td><td class="num">11.0</td><td>2nd largest · BI material</td></tr>
+                <tr><td>3</td><td>Peru</td><td class="bold">Lurin</td><td class="num">66.7</td><td class="num">59.4</td><td class="num">7.2</td><td>Lima metropolitan</td></tr>
+                <tr><td>4</td><td>Chile</td><td class="bold">FP4</td><td class="num">65.4</td><td class="num">57.0</td><td class="num">8.4</td><td>Andean cluster</td></tr>
+                <tr><td>5</td><td>Panama</td><td class="bold">Panama 1</td><td class="num">59.4</td><td class="num">45.3</td><td class="num">14.0</td><td>BI heavy (24% of PD+BI)</td></tr>
+                <tr><td>6</td><td>Brazil</td><td class="bold">Paranaguá</td><td class="num">58.6</td><td class="num">49.3</td><td class="num">9.3</td><td>Largest Brazilian site</td></tr>
+                <tr><td>7</td><td>Guatemala</td><td class="bold">Palin</td><td class="num">58.1</td><td class="num">58.1</td><td class="num" style="color:var(--hw-poppy);">0.0</td><td>BI = 0 · likely declaration gap <span class="b b-rec">REC</span></td></tr>
+                <tr><td>8</td><td>Chile</td><td class="bold">FP3</td><td class="num">51.7</td><td class="num">44.8</td><td class="num">6.9</td><td>Andean cluster</td></tr>
+                <tr><td>9</td><td>Ecuador</td><td class="bold">Duran</td><td class="num">51.0</td><td class="num">48.9</td><td class="num">2.2</td><td>Single EC site · seismic</td></tr>
+                <tr><td>10</td><td>Mexico</td><td class="bold">Congelados (C0)</td><td class="num">48.1</td><td class="num">40.5</td><td class="num">7.6</td><td>BC + Qualianz network</td></tr>
+                <tr class="total"><td colspan="3" class="bold">Top-10 total · ~36% of consolidated VAR</td><td class="num">706.8</td><td class="num">635.6</td><td class="num">71.2</td><td></td></tr>
+            </tbody>
+        </table>
+
+        <div class="g3" style="margin-top:18px;">
+            <div class="card">
+                <div class="card-label">Observation 01</div>
+                <div class="card-title" style="font-size:11pt;">Retained exposure may be material</div>
+                <div class="card-body">The gap between declared VAR and local limits suggests a significant portion of the exposure may remain economically with the group, depending on policy wording, sub-limits and loss scenario.</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Observation 02</div>
+                <div class="card-title" style="font-size:11pt;">Concentration matters more than averages</div>
+                <div class="card-body">A small number of sites drives a disproportionate share. Top-10 alone is ~36% of VAR. The portfolio is <strong>Andean / Southern Cone heavy</strong> — Chile + Uruguay + Peru + Panama + Ecuador appear before Brazil in the top-10.</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Observation 03</div>
+                <div class="card-title" style="font-size:11pt;">BI deserves its own reading</div>
+                <div class="card-body">Declared BI is a starting point. Cold-chain disruption is highly sensitive to recovery time, customer commitments and alternative capacity. Palin (GT) BI = 0 is almost certainly a <strong>declaration gap</strong>, not reality.</div>
+            </div>
+        </div>
+
+        <div class="source">Sources: RFP Values at Risk (ECLA — INFORMAÇÕES PARA RFP — SEGURO PROPERTY LATAM.xlsx · 101 sites · Peak Stocks); RFP v6 (announces 99 sites / 112 warehouses / USD 1.9 bn / USD 6.6 M premium); reconciliation pending with João Loures.</div>
+    </section>
+
+    <!-- ============== SLIDE 6 — BRAZIL DEEP DIVE ============== -->
+    <section class="slide" data-slide="6">
+        <div class="slide-eyebrow">Country focus</div>
+        <h1 class="slide-title">Brazil — biggest market, largest gap, most specific rules.</h1>
+        <p class="slide-sub">
+            Brazil is the single largest country in the portfolio by value at risk, by number of sites, and
+            by operational complexity. It is also where Howden Brasil brings its full local presence — the
+            natural first proof-point of the discipline we propose.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="g4">
+            <div class="card card-accent-teal">
+                <div class="card-label">Sites</div>
+                <div class="kpi-num">36</div>
+                <div class="kpi-foot">Comfrio + Martini Meat + DMX + MRV + SKM</div>
+            </div>
+            <div class="card card-accent-pistachio">
+                <div class="card-label">VAR</div>
+                <div class="kpi-num">562<span class="unit">USD M</span></div>
+                <div class="kpi-foot">26% of LATAM portfolio</div>
+            </div>
+            <div class="card card-accent-cobalt">
+                <div class="card-label">Current policy limit</div>
+                <div class="kpi-num">65.5<span class="unit">USD M</span></div>
+                <div class="kpi-foot">Single LMI · BRL placement</div>
+            </div>
+            <div class="card card-accent-poppy">
+                <div class="card-label">Arithmetic gap</div>
+                <div class="kpi-num">496.6<span class="unit">USD M</span></div>
+                <div class="kpi-foot">Largest single-country gap in portfolio</div>
+            </div>
+        </div>
+
+        <div class="pull">
+            <strong>The Brazilian gap is not necessarily a coverage shortfall.</strong> It is the strongest indication in the data that <em style="color:var(--hw-pistachio); font-style:normal;">retention strategy in Brazil cannot be copied from the rest of LATAM</em> — gross-up, peril framing and deductible calibration all behave differently.
+        </div>
+
+        <div class="g2">
+            <div class="card">
+                <div class="card-label">Top Brazilian sites · PD + BI (USD M)</div>
+                <table class="tb" style="margin-top:8px;">
+                    <thead><tr><th>Site</th><th>State</th><th style="text-align:right;">PD + BI</th></tr></thead>
+                    <tbody>
+                        <tr><td class="bold">Paranaguá</td><td>PR</td><td class="num">58.6</td></tr>
+                        <tr><td class="bold">Pinhais</td><td>PR</td><td class="num">42.8</td></tr>
+                        <tr><td class="bold">Guarulhos G100B</td><td>SP</td><td class="num">41.8</td></tr>
+                        <tr><td class="bold">Bauru</td><td>SP</td><td class="num">29.8</td></tr>
+                        <tr><td>Other 32 Brazilian sites</td><td>—</td><td class="num">389.0</td></tr>
+                        <tr class="total"><td class="bold" colspan="2">Brazil total</td><td class="num">562.0</td></tr>
+                    </tbody>
+                </table>
+                <div class="source" style="margin-top:8px;">Source: RFP Values at Risk · Brazilian rows.</div>
+            </div>
+
+            <div>
+                <div class="card hi card-accent-mustard">
+                    <div class="card-label">Brazilian specifics — things that do not apply elsewhere</div>
+                    <div class="card-body" style="margin-top:10px;">
+                        <ul>
+                            <li><strong>Tax gross-up (COSIT 71/2023).</strong> BI indemnity taxable at ~34% for Lucro Real; LMI must be grossed-up.</li>
+                            <li><strong>Cargo &amp; facility theft.</strong> Dominant attrition peril in BR cold storage; shapes deductible design.</li>
+                            <li><strong>Flood &amp; storm.</strong> Coastal sites carry named-peril exposure distinct from Andean seismic.</li>
+                            <li><strong>BR market frame.</strong> HDI, Mapfre, Chubb, Porto; SUSEP regulation; BRL placements.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card" style="margin-top:14px;">
+                    <div class="card-label">What Howden Brasil brings</div>
+                    <div class="card-body">
+                        Full broker team in Curitiba and São Paulo, covering all Brazilian states where Emergent Cold operates · direct relationship with the BR carrier market (placement, reinsurance, claims) · gross-up mechanics, peril framing and local deductible calibration applied as Brazilian practice · dedicated claims discipline tuned to LATAM patterns.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="callout warn">
+            <strong>Read together with the rest of the analysis,</strong> the Brazilian gap is not only a limit question — it is a retained-exposure question. Brazil is where the retained exposure is largest, the rules are most specific and the network most dense.
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 7 — THE FIVE NUMBERS ============== -->
+    <section class="slide" data-slide="7">
+        <div class="slide-eyebrow">The five numbers · in detail</div>
+        <h1 class="slide-title">PML · AEL · ERE · RBC · RER</h1>
+        <p class="slide-sub">
+            Wide ranges by design — these are first-read numbers, not engineering precision. They will tighten as
+            (i) Surety opens covenants and unused facilities, (ii) wordings are crossed scenario-by-scenario
+            with the top-10, and (iii) Perplexity's third pass anchors LATAM cold-chain tail benchmarks.
+        </p>
+        <div class="callout warn" style="margin-top:14px;">
+            <strong>Discipline of certainty.</strong> Audited financials, declared VAR / limits, and the four-year
+            claims dataset are <span class="b b-fact">FACT</span> or <span class="b b-calc">CALC</span>. Everything
+            else on this slide — PML, ERE, every RBC reading, RER — is <span class="b b-inf">INFERENCE</span> or
+            <span class="b b-hyp">HYPOTHESIS</span> until covenants are seen, wordings are crossed scenario-by-scenario,
+            and the recovery chain is calibrated. <em>Treat as working figures, not conclusions.</em>
+        </div>
+        <div class="slide-divider"></div>
+
+        <table class="tb">
+            <thead><tr>
+                <th>Metric</th>
+                <th>Reading</th>
+                <th>Reading window</th>
+                <th>Class.</th>
+                <th>Drivers</th>
+            </tr></thead>
+            <tbody>
+                <tr>
+                    <td class="bold">PML <span class="lozenge">Probable Maximum Loss</span></td>
+                    <td class="num">USD 50–150 M</td>
+                    <td>Single-site fire / NH₃ / seismic · top-10</td>
+                    <td><span class="b b-inf">INF</span> · <span class="b b-hyp">HYP</span> until scenarios validated</td>
+                    <td>El Olivo CL, Polo Oeste UY, Lurin PE, FP4 CL, Panama 1, Paranaguá BR; PIR + NH₃ + 12–18 m equipment lead time</td>
+                </tr>
+                <tr>
+                    <td class="bold">AEL <span class="lozenge">Annual Expected Loss</span></td>
+                    <td class="num">USD 2–10 M / yr</td>
+                    <td>Historic ~1.46 (lower bound) + modelled tail</td>
+                    <td><span class="b b-calc">CALC</span> + <span class="b b-inf">INF</span></td>
+                    <td>4-yr loss data is theft &amp; machinery breakdown only — no fire/seismic in window; tail load required</td>
+                </tr>
+                <tr>
+                    <td class="bold">ERE <span class="lozenge">Effective Retained Exposure</span></td>
+                    <td class="num">USD 30–100 M (single)<br>USD 80–200 M (cluster)</td>
+                    <td>After mitigation + transfer + recovery</td>
+                    <td><span class="b b-hyp">HYP</span></td>
+                    <td>65–80% recoverable on property all-risks; gross-up BR ~34%; BI sub-limits 12–18 m vs. NH₃ replacement &gt;18 m</td>
+                </tr>
+                <tr>
+                    <td class="bold">RBC <span class="lozenge">Risk-Bearing Capacity</span></td>
+                    <td class="num">USD 200–500 M (hard floor)<br>USD 100–200 M (covenant)<br><span style="color:var(--hw-poppy);">USD 50–150 M (stressed)</span></td>
+                    <td>Three readings · static, covenant-binding, stressed</td>
+                    <td><span class="b b-inf">INF</span></td>
+                    <td>PL adj. ~478 M (haircut 40–50%); covenant binding likely Min Net Worth + DL/EBITDA + FCC; stressed adds 2-yr loss + capex of NH₃ replacement</td>
+                </tr>
+                <tr>
+                    <td class="bold">RER <span class="lozenge">= ERE ÷ RBC</span></td>
+                    <td class="num">0.13× paper<br>0.40× covenant<br><span style="color:var(--hw-poppy);">1.25× stressed</span></td>
+                    <td>Compatible static · binding stressed</td>
+                    <td><span class="b b-calc">CALC</span></td>
+                    <td>Stressed ratio is the binding read for an account with two consecutive years of net loss</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="g2" style="margin-top:18px;">
+            <div class="card card-accent-teal">
+                <div class="card-label">Anchor for AEL</div>
+                <div class="card-title" style="font-size:11pt;">Empirical history (2022–2025)</div>
+                <table class="tb" style="margin-top:8px;">
+                    <thead><tr><th>Year</th><th style="text-align:right;"># claims</th><th style="text-align:right;">Total loss</th><th style="text-align:right;">Avg / claim</th></tr></thead>
+                    <tbody>
+                        <tr><td>2022</td><td class="num">8</td><td class="num">132 K</td><td class="num">17 K</td></tr>
+                        <tr><td>2023</td><td class="num">11</td><td class="num">1.59 M</td><td class="num">144 K</td></tr>
+                        <tr><td>2024</td><td class="num">8</td><td class="num">2.60 M</td><td class="num">326 K</td></tr>
+                        <tr><td>2025</td><td class="num">8</td><td class="num">1.53 M</td><td class="num">191 K</td></tr>
+                        <tr><td>2026 YTD</td><td class="num">2</td><td class="num">144 K</td><td class="num">72 K</td></tr>
+                        <tr class="total"><td>4-yr avg</td><td class="num">~9/yr</td><td class="num">1.46 M</td><td class="num">~163 K</td></tr>
+                    </tbody>
+                </table>
+                <div class="source">Source: EMERGENT COLD — INSURANCE CLAIMS REPORT JAN-MAR 2026.xlsx · 57 records.</div>
+            </div>
+
+            <div class="card card-accent-cobalt">
+                <div class="card-label">RBC — three concepts, not one number</div>
+                <div class="card-title" style="font-size:11pt;">Three readings of capacity, not three readings of one waterfall.</div>
+                <div class="card-body" style="margin-top:8px;">
+                    The figures below are <strong>different concepts</strong>, not waterfall stages of a single number.
+                    They each answer a different question about absorption capacity. Mixing them produces the
+                    apparent contradiction (15%×478 ≠ 200–500); reading them separately resolves it.
+                </div>
+                <table class="tb" style="margin-top:10px;">
+                    <thead><tr><th>Concept</th><th>What it answers</th><th style="text-align:right;">USD M</th><th>Class.</th></tr></thead>
+                    <tbody>
+                        <tr><td class="bold">Accounting capacity</td><td>Reference equity after illiquid haircuts (PL adjusted).</td><td class="num">~478</td><td><span class="b b-inf">INF</span></td></tr>
+                        <tr><td class="bold">Prudential proxy</td><td>15% of PL adjusted — minimum-liquidity rule of thumb.</td><td class="num">~72</td><td><span class="b b-calc">CALC</span></td></tr>
+                        <tr><td class="bold">Hard-floor range</td><td>Static absorption envelope under reported equity readings.</td><td class="num">200–500</td><td><span class="b b-inf">INF</span></td></tr>
+                        <tr><td class="bold">Covenant capacity</td><td>Headroom before debt-covenant pressure (Min Net Worth, FCC, DL/EBITDA).</td><td class="num">100–200</td><td><span class="b b-hyp">HYP</span></td></tr>
+                        <tr class="total"><td class="bold">Stressed liquidity capacity</td><td>Cash- and time-bound absorption during a major loss + EBITDA pressure.</td><td class="num" style="color:var(--hw-poppy);">50–150</td><td><span class="b b-hyp">HYP</span></td></tr>
+                    </tbody>
+                </table>
+                <div class="source">Stressed-liquidity is the <strong style="color:var(--hw-poppy);">binding</strong> reading for an account in loss. The 0.13×/0.40×/1.25× RER readings on slide 8 are working tests against these three concepts respectively, not three readings of the same RBC.</div>
+            </div>
+        </div>
+
+        <div class="callout">
+            <strong>Caveat.</strong> AEL historical is a lower bound — the 4-year window contains no fire/seismic/explosion event. A modelled tail (cold-chain LATAM frequency × severity) lifts AEL into the USD&nbsp;5–15&nbsp;M range. The window USD&nbsp;2–10&nbsp;M reflects the blend.
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 8 — TEMPORAL THESIS ============== -->
+    <section class="slide" data-slide="8">
+        <div class="slide-eyebrow">Temporal thesis</div>
+        <h1 class="slide-title">Static screen says it fits. Stressed screen says timing is the problem.</h1>
+        <p class="slide-sub">
+            For an account with two consecutive years of net loss, the static RBC reading is misleading.
+            The binding question is whether the balance sheet absorbs a top-10 PML <em>during the same
+            period</em> in which the operating result is already negative — that is the only test that
+            anchors the programme to capacity rather than market habit.
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="g3">
+            <div class="card card-accent-teal">
+                <div class="card-label">Reading 01 — Paper</div>
+                <div class="card-title" style="font-size:11pt;">RBC vs. ERE · static</div>
+                <div class="card-body">
+                    Use reported equity. RBC ~ USD&nbsp;450&nbsp;M (15% of haircut PL ~478). ERE single-site
+                    USD&nbsp;60&nbsp;M.<br><br>
+                    <strong>RER = 0.13×</strong> · zone <span class="zp ok" style="vertical-align:middle;">Compatible</span>
+                </div>
+            </div>
+            <div class="card card-accent-mustard">
+                <div class="card-label">Reading 02 — Covenant-binding</div>
+                <div class="card-title" style="font-size:11pt;">RBC vs. ERE · covenants in the way</div>
+                <div class="card-body">
+                    Typical Platinum portfolio company covenants — Min Net Worth USD 400–500 M, DL/EBITDA
+                    ≤5–6×, FCC ≥1.10–1.25×. Headroom against minimum net worth ≈ <strong>USD 100–200 M</strong>.<br><br>
+                    <strong>RER = 0.40×</strong> · zone <span class="zp ok" style="vertical-align:middle;">Compatible</span> · tight
+                </div>
+            </div>
+            <div class="card card-accent-poppy">
+                <div class="card-label">Reading 03 — Stressed (binding)</div>
+                <div class="card-title" style="font-size:11pt;">RBC vs. ERE · in the worst quarter</div>
+                <div class="card-body">
+                    EBITDA still pressured · 12–18 m NH₃ replacement · capex burst · debt service unchanged.
+                    Stressed RBC <strong>USD 50–150 M</strong>; cluster ERE USD 100&nbsp;M.<br><br>
+                    <strong>RER = 1.25×</strong> · zone <span class="zp warn" style="vertical-align:middle;">Compatible · zero margin</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-head">What 'stressed' means in numbers</div>
+        <div class="g2">
+            <div class="card">
+                <div class="card-label">Inputs to the stressed RBC</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Two-year accumulated net loss</strong> USD&nbsp;-129&nbsp;M (-44.7 + -84.2 carryover) — already absorbed by sponsor injection.</li>
+                        <li><strong>Cash USD 77 M</strong> · ~3.5 months of revenue — thin against single PML.</li>
+                        <li><strong>Finance expense cover ~1.0×</strong> — at the typical FCC floor; one event compresses to sub-1×.</li>
+                        <li><strong>NH₃ refrigeration lead time 12–18 months</strong> — replacement capex cannot collapse. Reposition window exceeds typical BI sub-limit.</li>
+                        <li><strong>BI sub-limit 12–18 m</strong> vs. recovery 18–24 m for top-10 site — exposed BI tail.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card hi card-accent-pistachio">
+                <div class="card-label">What this changes in the programme design</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Indemnity period</strong> aligned to the worst quarter, not market default — top-10 sites need 24+ months.</li>
+                        <li><strong>Sub-limits</strong> reviewed peril-by-peril (fire, NH₃, theft, flood) — flat country deductibles hide that frequencies and severities differ.</li>
+                        <li><strong>Tax gross-up</strong> in BR not optional — LMI must absorb COSIT 71/2023 ~34%.</li>
+                        <li><strong>Group-level retention lens</strong> — diversification supports retaining more at lower cost than the sum of country retentions; basis for the success clause.</li>
+                        <li><strong>Cluster scenarios</strong> (Andean seismic dual-site, BR cargo + facility) — one event, two retentions firing.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="pull">
+            <strong>The Retention Engineering value proposition for ECLA.</strong> Less <em style="font-style:normal; color:var(--hw-pistachio);">how much limit to buy</em>, more <em style="font-style:normal; color:var(--hw-teal);">how to time the programme</em> to the balance sheet's worst quarter — indemnity periods, sub-limits and gross-up calibrated to the stressed RBC, not the average. This is the message that differentiates Howden from the incumbent.
+        </div>
+    </section>
+
+    <!-- ============== SLIDE 9 — STAGE GATES ============== -->
+    <section class="slide" data-slide="9">
+        <div class="slide-eyebrow">What we have · what's next</div>
+        <h1 class="slide-title">From first read to retention-engineering annex</h1>
+        <p class="slide-sub">
+            Stock-take of the analytical inputs at end of session 26/04/2026 — preserved RE content,
+            pending data channels, and the next blocks needed to lock the formal Retention Engineering
+            annex (currently held back from the bid submission by political call).
+        </p>
+        <div class="slide-divider"></div>
+
+        <div class="section-head">Done · ready for the annex build</div>
+        <div class="g2">
+            <div class="card card-accent-teal">
+                <div class="card-label">Analytical building blocks</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Audited 2024 FS</strong> consolidated — anchored revenue, EBITDA, equity, cash, debt.</li>
+                        <li><strong>RFP VAR file</strong> — 101 sites parsed, top-10, country gaps, BI declaration check.</li>
+                        <li><strong>Claims history 2022–25</strong> — 57 records, AEL lower bound USD 1.46 M/yr.</li>
+                        <li><strong>RFP v6 reviewed</strong> — gaps, alignments, sections where RE plugs in (Risk Consulting & Loss Prevention is the natural host).</li>
+                        <li><strong>Annex v5 RE-branded</strong> preserved (HTML + markdown SSOT) for transfer to the dedicated RE deliverable.</li>
+                        <li><strong>First-read of the Five Numbers</strong> — wide ranges, clear next-data list.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card card-accent-pistachio">
+                <div class="card-label">Submitted to Sarah on 26/04/2026 (RE-clean)</div>
+                <div class="card-body">
+                    <ul>
+                        <li><strong>Response memo v3</strong> — 7 items, 4 pages.</li>
+                        <li><strong>Annex v5 (RE-clean)</strong> — Sections A · B · C · D, 14 pages, voice fully Howden Brasil; "retained exposure" used as natural concept, no RE / ERE / RBC / Resilience Guardians visible.</li>
+                        <li>Body-of-email draft (~480 words).</li>
+                    </ul>
+                    <em style="display:block; margin-top:10px; color:var(--hw-text-dim); font-size:8.5pt;">RE / ERE / RBC content politically removed by decision; preserved in <code style="color:var(--hw-pistachio);">ECLA_Annex_Content_for_later_transfer_20260426.md</code> for the dedicated RE annex build.</em>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-head">Pending — to tighten before the formal RE annex ships</div>
+        <div class="steps">
+            <div class="step">
+                <div class="num">01</div>
+                <div class="txt"><b>Open the Surety channel.</b> Indentures, RCF covenants, unused facility lines and structured cash-flow projections are already with the Howden Surety desk. Routing through Daniel Kaneko / Surety head closes the covenant-binding RBC question in days, not weeks.</div>
+            </div>
+            <div class="step">
+                <div class="num">02</div>
+                <div class="txt"><b>Run the third Perplexity pass.</b> <code style="color:var(--hw-pistachio);">ECLA_Perplexity_prompt_RE_v3_thirdpass.md</code> already drafted — anchors LATAM cold-chain severity benchmarks, BI/PD ratios, NH₃ lead time, LMI/deductible norms, master-policy + fronting precedents, hardening drivers 2018–2026.</div>
+            </div>
+            <div class="step">
+                <div class="num">03</div>
+                <div class="txt"><b>Cross 28 wordings against top-10 sites.</b> Scenario-by-scenario: PD recovery, BI sub-limits, gross-up, deductible behaviour, exclusions. This is what turns the ERE range from <em>USD 30–100 M</em> into a defensible point estimate per site.</div>
+            </div>
+            <div class="step">
+                <div class="num">04</div>
+                <div class="txt"><b>Reconcile RFP v6 numbers with our screen.</b> 99 sites / 112 warehouses vs. 101; USD 1.9 bn PD vs. USD 2.07 bn PD+BI; USD 6.6 M premium vs. USD 7.43 M. Standardise to RFP v6 outward; keep our reading inward.</div>
+            </div>
+            <div class="step">
+                <div class="num">05</div>
+                <div class="txt"><b>Calibrated Markov + Monte Carlo.</b> Recovery chain (event → containment → temp capacity → engineering & procurement → rebuild → commissioning) and 100k-scenario simulation distribute ERE; the programme is calibrated so P95 stays below stressed RBC. Style: Transpanorama v10.</div>
+            </div>
+            <div class="step">
+                <div class="num">06</div>
+                <div class="txt"><b>Decide the annex branding.</b> Resilience Guardians explicit · Howden-branded only · co-branded? Depends on (i) the RE political status inside Howden at the moment of release, (ii) Sarah's bid visual sample.</div>
+            </div>
+            <div class="step">
+                <div class="num">07</div>
+                <div class="txt"><b>Connect the parametric thread (Yves Lima).</b> Descartes Guatemala 2025 (Mw 5.7, USD 245 K claim, 49% deductible, 8+ months in adjustment) is a live evidence point of the temporal gap RE captures — fits naturally as appendix or callout in the annex.</div>
+            </div>
+        </div>
+
+        <div class="callout">
+            <strong>One-line summary of where this lands.</strong> The first-read window is wide because four
+            data channels are still open (Surety, wordings, Perplexity, Markov/MC). None of those are blocked —
+            all four are identifiable next workstreams that do not appear structurally blocked, and three of them require zero new asks to ECLA. The formal
+            Retention Engineering annex can stand on its own the moment Waldemir judges the political
+            window is right.
+        </div>
+
+        <div class="source">Internal discussion draft · v2 · 26/04/2026 (incorporates feedback on RBC clarity, working thresholds, certainty discipline) · Resilience Guardians + Howden Brasil. Not for client circulation.</div>
+    </section>
+
+    </div><!-- /slide-area -->
+</main>
+
+<script>
+(function() {
+    var navItems = document.querySelectorAll('.nav-item');
+    var slides   = document.querySelectorAll('.slide');
+    var fill     = document.getElementById('progressFill');
+    var area     = document.getElementById('slideArea');
+    var total    = slides.length;
+
+    function go(idx) {
+        navItems.forEach(function(n){ n.classList.toggle('active', n.dataset.slide === String(idx)); });
+        slides.forEach(function(s){ s.classList.toggle('active', s.dataset.slide === String(idx)); });
+        fill.style.width = (idx / total * 100).toFixed(1) + '%';
+        if (area) area.scrollTop = 0;
+    }
+
+    navItems.forEach(function(n){
+        n.addEventListener('click', function(){ go(parseInt(n.dataset.slide,10)); });
+    });
+
+    document.addEventListener('keydown', function(e){
+        var active = document.querySelector('.nav-item.active');
+        var cur = active ? parseInt(active.dataset.slide,10) : 1;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(Math.min(total, cur+1)); }
+        if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   { e.preventDefault(); go(Math.max(1, cur-1)); }
+        if (e.key >= '1' && e.key <= '9') { go(parseInt(e.key,10)); }
+    });
+
+    go(1);
+})();
+</script>
+
+</body>
+</html>
